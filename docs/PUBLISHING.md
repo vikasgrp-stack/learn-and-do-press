@@ -31,6 +31,41 @@ file exactly as written.
 - No income is guaranteed. This is a volume business: many titles, each
   one cheap to produce once the pipeline exists.
 
+## Page count and print cost (KDP, Amazon.com, black ink)
+
+Verified 2026-12-07 against KDP's own printing-cost help page
+(kdp.amazon.com/en_US/help/topic/G201834340). Rates change; re-check in
+KDP's calculator before pricing a new book.
+
+- **24–110 pages: flat fee, no per-page charge.** $2.30 regular trim,
+  **$2.84 large trim** (8.5" × 11" counts as large — wider than 6.12" or
+  taller than 9"). A 50-page book and a 110-page book cost the same to
+  print.
+- **Above 110 pages: $1.00 fixed + $0.017 per page (large trim).**
+  120 pages = $3.04, 150 pages = $3.55, 200 pages = $4.40. Each extra
+  page above 110 costs $0.017 and comes straight out of the royalty.
+- **110 pages is the sweet spot:** the most pages for the minimum print
+  cost. Botanical Calm sits exactly there (50 designs + 50 blank backs +
+  1 title + 9 guide pages = 110). The blank backs are free inside the
+  flat band — they cost nothing extra in print.
+- A bigger book needs a higher price: a 100-design book (~210 pages)
+  would cost ~$4.57 to print, so $9.99 would leave only ~$1.42 royalty —
+  price it at $12.99–$14.99 instead.
+
+## What page counts are standard
+
+Adult coloring books on Amazon mostly run **64–112 pages, clustering at
+96–104** (checked 2026-12-07):
+
+- Secret Garden (Johanna Basford) — 96 pages; Millie Marotta's Tropical
+  World — 96; Enchanted Forest — 84; World of Flowers — 80.
+- The Mindfulness Coloring Book — 112 pages; Color Me Calm — 100 pages.
+- Creative Haven books — 64 pages.
+- KDP self-published sellers match our shape: Magic Gardens — 50 designs,
+  102 pages (one-sided with blank backs, like ours).
+
+110 pages is at the top end of the standard range, not outside it.
+
 ## Book specs (for the upload form)
 
 - Trim: 8.5" × 11" (large trim), paperback.
