@@ -3,56 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn and Do Press</title>
+<title>Learn and Do Press — Books to color in. Books to learn from.</title>
 <style>
-  body { margin: 0; background: #FDF8EE; color: #1F3D2B;
+  :root { --cream: #FDF8EE; --green: #1F3D2B; --rose: #C97B7B; --ink: #33473A; --muted: #6b7a6e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--green);
          font-family: Georgia, 'Times New Roman', serif; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 64px 24px; text-align: center; }
-  h1 { font-size: 42px; margin: 0 0 8px; letter-spacing: 0.04em; }
-  .tag { font-family: Arial, Helvetica, sans-serif; font-size: 15px;
-         color: #5a6b5f; margin: 0 0 40px; }
-  .rule { width: 64px; border-top: 2px solid #1F3D2B; margin: 0 auto 40px; }
-  h2 { font-size: 22px; margin: 36px 0 8px; }
-  p { font-family: Arial, Helvetica, sans-serif; font-size: 16px;
-      line-height: 1.6; color: #33473a; margin: 0 0 12px; }
-  .book { border: 1px solid #1F3D2B; border-radius: 12px; padding: 24px;
-          margin: 24px 0; background: #fffdf7; }
-  .book .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 12px;
-          letter-spacing: 0.14em; text-transform: uppercase; color: #8a6d6d; }
-  .book h3 { font-size: 26px; margin: 8px 0; }
-  .coming { display: inline-block; font-family: Arial, Helvetica, sans-serif;
-          font-size: 13px; background: #1F3D2B; color: #FDF8EE;
-          border-radius: 999px; padding: 6px 14px; margin-top: 8px; }
-  footer { margin-top: 56px; font-family: Arial, Helvetica, sans-serif;
-          font-size: 13px; color: #7a8a7e; }
+  a { color: inherit; }
+  header { max-width: 1080px; margin: 0 auto; padding: 20px 24px;
+           display: flex; align-items: baseline; justify-content: space-between;
+           flex-wrap: wrap; gap: 12px; }
+  .wordmark { font-size: 22px; letter-spacing: 0.06em; text-decoration: none; font-weight: bold; }
+  nav { font-family: Arial, Helvetica, sans-serif; font-size: 14px; }
+  nav a { margin-left: 20px; text-decoration: none; color: var(--ink); }
+  nav a:hover { text-decoration: underline; }
+  .hero { max-width: 1080px; margin: 0 auto; padding: 48px 24px 8px; }
+  .hero h1 { font-size: 44px; margin: 0 0 12px; line-height: 1.15; }
+  .hero p { font-family: Arial, Helvetica, sans-serif; font-size: 17px;
+            line-height: 1.6; color: var(--ink); max-width: 560px; margin: 0; }
+  .filters { max-width: 1080px; margin: 0 auto; padding: 28px 24px 0;
+             font-family: Arial, Helvetica, sans-serif; }
+  .filters button { background: none; border: 1px solid var(--green);
+             border-radius: 999px; padding: 8px 16px; margin: 0 8px 8px 0;
+             font-size: 14px; color: var(--green); cursor: pointer; }
+  .filters button.active { background: var(--green); color: var(--cream); }
+  .grid { max-width: 1080px; margin: 0 auto; padding: 24px;
+          display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 24px; }
+  .card { background: #fffdf7; border: 1px solid #e3dcc8; border-radius: 14px;
+          overflow: hidden; display: flex; flex-direction: column; }
+  .cover { background: var(--cream); display: flex; justify-content: center;
+           padding: 28px 20px 20px; border-bottom: 1px solid #e3dcc8; }
+  .cover svg { width: 200px; height: auto; box-shadow: 0 6px 18px rgba(31,61,43,.18); }
+  .body { padding: 20px 20px 24px; display: flex; flex-direction: column; flex: 1; }
+  .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 11px;
+            letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose); }
+  .body h2 { font-size: 24px; margin: 8px 0 4px; }
+  .series { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .blurb { font-family: Arial, Helvetica, sans-serif; font-size: 14px;
+           line-height: 1.55; color: var(--ink); margin: 0 0 16px; flex: 1; }
+  .buyrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .price { font-size: 20px; font-weight: bold; }
+  .price small { font-family: Arial, Helvetica, sans-serif; font-size: 12px;
+                 font-weight: normal; color: var(--muted); display: block; }
+  .btn { font-family: Arial, Helvetica, sans-serif; font-size: 14px;
+         background: var(--green); color: var(--cream); border: none;
+         border-radius: 999px; padding: 10px 18px; cursor: pointer;
+         text-decoration: none; white-space: nowrap; }
+  .btn.soon { background: #e8e2d2; color: var(--ink); cursor: default; }
+  .details { font-family: Arial, Helvetica, sans-serif; font-size: 13px; margin-top: 12px; }
+  .features { max-width: 1080px; margin: 0 auto; padding: 16px 24px 48px;
+              display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .feature h3 { font-size: 17px; margin: 0 0 6px; }
+  .feature p { font-family: Arial, Helvetica, sans-serif; font-size: 14px;
+               line-height: 1.55; color: var(--ink); margin: 0; }
+  footer { border-top: 1px solid #e3dcc8; padding: 28px 24px; text-align: center;
+           font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--muted); }
+  @media (max-width: 600px) { .hero h1 { font-size: 32px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Learn and Do Press</h1>
-  <p class="tag">Books to color in. Books to learn from.</p>
-  <div class="rule"></div>
+<header>
+  <a class="wordmark" href="/">LEARN AND DO PRESS</a>
+  <nav>
+    <a href="#books">Books</a>
+    <a href="#books" data-filter-link="coloring">Coloring</a>
+    <a href="#books" data-filter-link="howto">How-To Guides</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
 
-  <h2>Coloring books</h2>
-  <p>Calm, garden-grown pages to color slowly — from our Slow Petal series.</p>
-  <div class="book">
-    <div class="kicker">Slow Petal &middot; Book 1</div>
-    <h3>Botanical Calm</h3>
-    <p>An adult coloring book. 50 garden designs, printed one side only,
-       with a full-color inspiration guide.</p>
-    <span class="coming">Coming soon to Amazon</span>
-  </div>
+<section class="hero">
+  <h1>Books to color in.<br>Books to learn from.</h1>
+  <p>Calm coloring books from our Slow Petal series, and step-by-step
+     how-to guides on any topic. Every book comes with a companion page —
+     a color guide, a materials list, printable checklists — reached by the
+     QR code inside.</p>
+</section>
 
-  <h2>How-to &amp; learning guides</h2>
-  <p>Step-by-step guides on any topic — with printable checklists,
-     templates and photos on each book&rsquo;s companion page.</p>
-  <div class="book">
-    <div class="kicker">First guides</div>
-    <h3>In the works</h3>
-    <p>Our first how-to guides are being written now.</p>
-  </div>
-
-  <footer>Learn and Do Press &middot; Color slowly. Learn by doing.</footer>
+<div class="filters" id="books">
+  <button class="active" data-filter="all">All books</button>
+  <button data-filter="coloring">Coloring books</button>
+  <button data-filter="howto">How-to guides</button>
 </div>
+
+<main class="grid">
+  <article class="card" data-cat="coloring">
+    <div class="cover">
+      <svg viewBox="0 0 300 390" role="img" aria-label="Botanical Calm cover">
+        <rect x="4" y="4" width="292" height="382" fill="#FDF8EE" stroke="#1F3D2B" stroke-width="3"/>
+        <g stroke="#1F3D2B" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path d="M150 78 C 150 120, 150 160, 150 205"/>
+          <path d="M150 120 C 128 108, 112 112, 104 130 C 120 140, 140 136, 150 120"/>
+          <path d="M150 120 C 172 108, 188 112, 196 130 C 180 140, 160 136, 150 120"/>
+          <path d="M150 160 C 130 150, 116 154, 108 170 C 124 180, 142 176, 150 160"/>
+          <path d="M150 160 C 170 150, 184 154, 192 170 C 176 180, 158 176, 150 160"/>
+        </g>
+        <g fill="#F4A4B4" stroke="#1F3D2B" stroke-width="2">
+          <ellipse cx="150" cy="58" rx="10" ry="16"/>
+          <ellipse cx="150" cy="90" rx="10" ry="16"/>
+          <ellipse cx="134" cy="74" rx="16" ry="10"/>
+          <ellipse cx="166" cy="74" rx="16" ry="10"/>
+          <circle cx="150" cy="74" r="6" fill="#E8B226"/>
+        </g>
+        <text x="150" y="248" text-anchor="middle" font-family="Georgia, serif"
+              font-size="15" letter-spacing="4" fill="#1F3D2B">SLOW PETAL</text>
+        <text x="150" y="292" text-anchor="middle" font-family="Georgia, serif"
+              font-size="34" fill="#1F3D2B">Botanical</text>
+        <text x="150" y="328" text-anchor="middle" font-family="Georgia, serif"
+              font-size="34" fill="#1F3D2B">Calm</text>
+        <text x="150" y="356" text-anchor="middle" font-family="Georgia, serif"
+              font-size="11" letter-spacing="3" fill="#1F3D2B">AN ADULT COLORING BOOK</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="kicker">Coloring book</div>
+      <h2>Botanical Calm</h2>
+      <p class="series">Slow Petal &middot; Book 1</p>
+      <p class="blurb">50 garden designs to color — roses, mandalas, teapots and
+         hummingbirds. Printed one side only, with a full-color inspiration
+         guide reached by the QR code on the back cover.</p>
+      <div class="buyrow">
+        <div class="price">$9.99<small>Paperback &middot; 8.5&times;11</small></div>
+        <span class="btn soon">Coming soon to Amazon</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-cat="howto">
+    <div class="cover">
+      <svg viewBox="0 0 300 390" role="img" aria-label="First how-to guide, coming soon">
+        <rect x="4" y="4" width="292" height="382" fill="#FDF8EE" stroke="#1F3D2B" stroke-width="3"/>
+        <text x="150" y="180" text-anchor="middle" font-family="Georgia, serif"
+              font-size="20" fill="#1F3D2B">How-to guides</text>
+        <text x="150" y="212" text-anchor="middle" font-family="Georgia, serif"
+              font-size="15" fill="#5a6b5f">Step by step, any topic.</text>
+        <text x="150" y="248" text-anchor="middle" font-family="Arial, sans-serif"
+              font-size="12" letter-spacing="2" fill="#C97B7B">IN THE WORKS</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="kicker">How-to guide</div>
+      <h2>First guides</h2>
+      <p class="series">Learn and Do Press</p>
+      <p class="blurb">Our first step-by-step guides are being written now. Each one
+         comes with a companion page — materials list, printable checklists
+         and templates — reached by the QR code inside the book.</p>
+      <div class="buyrow">
+        <div class="price">&mdash;<small>More soon</small></div>
+        <span class="btn soon">In the works</span>
+      </div>
+    </div>
+  </article>
+</main>
+
+<section class="features" id="about">
+  <div class="feature">
+    <h3>Printed one side only</h3>
+    <p>Coloring pages never bleed through to the next design. Tear one out,
+       frame it, gift it.</p>
+  </div>
+  <div class="feature">
+    <h3>A companion page in every book</h3>
+    <p>Scan the QR code for the color guide, the materials list, or the
+       printable checklists — free, no account needed.</p>
+  </div>
+  <div class="feature">
+    <h3>One imprint, many topics</h3>
+    <p>Coloring books under Slow Petal, how-to guides on anything worth
+       learning. Same care, same standard.</p>
+  </div>
+</section>
+
+<footer>Learn and Do Press &middot; Color slowly. Learn by doing.</footer>
+
+<script>
+  var btns = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('.card');
+  function applyFilter(f) {
+    btns.forEach(function(b){ b.classList.toggle('active', b.dataset.filter === f); });
+    cards.forEach(function(c){
+      c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+    });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ applyFilter(b.dataset.filter); }); });
+  document.querySelectorAll('[data-filter-link]').forEach(function(a){
+    a.addEventListener('click', function(){ applyFilter(a.dataset.filterLink); });
+  });
+</script>
 </body>
 </html>
